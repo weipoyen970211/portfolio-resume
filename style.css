@@ -161,6 +161,21 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
+/* ===== Skills (A: progress bars) ===== */
+.skill-bars { list-style: none; display: grid; gap: 18px; max-width: 720px; }
+.skill-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
+.bar { height: 12px; border-radius: 999px; background: var(--surface); overflow: hidden; }
+.bar-fill {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  transition: width 1.2s ease .2s, filter .3s;
+}
+.skill.visible .bar-fill { width: var(--level); }
+.skill:hover .bar-fill { filter: brightness(1.25); }
+.note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
 /* ===== Footer ===== */
 .site-footer {
   text-align: center;
