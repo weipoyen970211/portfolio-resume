@@ -28,6 +28,24 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* 鍵盤焦點：所有可互動元素都有清楚的外框 */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Skip link：平常藏起來，鍵盤聚焦時才出現 */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
 /* ===== Header ===== */
 .site-header {
   position: fixed;

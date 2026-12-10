@@ -9,8 +9,9 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要內容</a>
   <header class="site-header">
-    <a class="brand" href="#top">韋柏言</a>
+    <a class="brand" href="#main">韋柏言</a>
     <nav class="nav" aria-label="主選單">
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
@@ -20,7 +21,7 @@
     </nav>
   </header>
 
-  <main id="top">
+  <main id="main">
     <!-- 個人資訊區塊 -->
     <section id="about" class="hero">
       <img class="avatar" src="assets/avatar.svg" alt="韋柏言的示意頭像" width="160" height="160">
@@ -45,23 +46,23 @@
       <ul class="skill-bars">
         <li class="skill reveal">
           <div class="skill-head"><span>HTML / CSS</span><span>70%</span></div>
-          <div class="bar"><div class="bar-fill" style="--level: 70%"></div></div>
+          <div class="bar" role="progressbar" aria-label="HTML / CSS" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><div class="bar-fill" style="--level: 70%"></div></div>
         </li>
         <li class="skill reveal">
           <div class="skill-head"><span>JavaScript</span><span>55%</span></div>
-          <div class="bar"><div class="bar-fill" style="--level: 55%"></div></div>
+          <div class="bar" role="progressbar" aria-label="JavaScript" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55"><div class="bar-fill" style="--level: 55%"></div></div>
         </li>
         <li class="skill reveal">
           <div class="skill-head"><span>Git / GitHub</span><span>60%</span></div>
-          <div class="bar"><div class="bar-fill" style="--level: 60%"></div></div>
+          <div class="bar" role="progressbar" aria-label="Git / GitHub" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60"><div class="bar-fill" style="--level: 60%"></div></div>
         </li>
         <li class="skill reveal">
           <div class="skill-head"><span>Python / Java 入門</span><span>50%</span></div>
-          <div class="bar"><div class="bar-fill" style="--level: 50%"></div></div>
+          <div class="bar" role="progressbar" aria-label="Python / Java 入門" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><div class="bar-fill" style="--level: 50%"></div></div>
         </li>
         <li class="skill reveal">
           <div class="skill-head"><span>團隊溝通與簡報</span><span>75%</span></div>
-          <div class="bar"><div class="bar-fill" style="--level: 75%"></div></div>
+          <div class="bar" role="progressbar" aria-label="團隊溝通與簡報" aria-valuemin="0" aria-valuemax="100" aria-valuenow="75"><div class="bar-fill" style="--level: 75%"></div></div>
         </li>
       </ul>
       <p class="note">※ 百分比為自我評估的熟悉程度。</p>
@@ -94,7 +95,7 @@
       <h2>Projects</h2>
       <div class="cards">
         <article class="card reveal">
-          <div class="card-thumb">🧮</div>
+          <div class="card-thumb" aria-hidden="true">🧮</div>
           <h3>科學計算機網頁</h3>
           <p>以 HTML / CSS / JavaScript 製作的計算機，支援記憶功能（M+ / M-）、百分比與科學運算下拉選單。</p>
           <p class="role"><strong>角色分工：</strong>獨立完成設計、程式與 Git 版本管理</p>
@@ -104,13 +105,13 @@
           </p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb">📚</div>
+          <div class="card-thumb" aria-hidden="true">📚</div>
           <h3>高中專題作品<em class="sample">範例</em></h3>
           <p>（範例內容，請替換為自己的高中專題名稱與簡介。）</p>
           <p class="role"><strong>角色分工：</strong>（範例）組長／資料整理</p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb">🏫</div>
+          <div class="card-thumb" aria-hidden="true">🏫</div>
           <h3>國中科展／課堂作品<em class="sample">範例</em></h3>
           <p>（範例內容，請替換為自己的國中作品名稱與簡介。）</p>
           <p class="role"><strong>角色分工：</strong>（範例）報告與簡報製作</p>
