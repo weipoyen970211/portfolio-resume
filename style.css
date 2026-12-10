@@ -130,6 +130,37 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   color: #facc15;
 }
 
+/* ===== Project cards ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+.card-thumb {
+  height: 110px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 2.8rem;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+}
+.card h3 { font-size: 1.1rem; }
+.card p { color: var(--muted); font-size: .95rem; }
+.card .role { color: var(--text); }
+
+@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+
 /* ===== Footer ===== */
 .site-footer {
   text-align: center;
