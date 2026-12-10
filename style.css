@@ -161,6 +161,22 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
 
+/* ===== Skills (B: tag cloud) ===== */
+.skill-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; }
+.tag {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid rgba(99, 102, 241, .5);
+  font-size: .95rem;
+  cursor: default;
+  transition: transform .25s ease, background .25s ease;
+}
+.tag-md { font-size: 1.1rem; padding: 8px 20px; }
+.tag-lg { font-size: 1.3rem; padding: 10px 24px; background: rgba(99, 102, 241, .25); }
+.tag:hover { transform: scale(1.12); background: var(--primary); }
+.note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
+
 /* ===== Footer ===== */
 .site-footer {
   text-align: center;
