@@ -105,8 +105,30 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .eyebrow { color: var(--accent); font-weight: 600; letter-spacing: .08em; }
 .hero h1 { font-size: 3rem; line-height: 1.2; margin: 4px 0; }
 .tagline { color: var(--muted); margin-bottom: 12px; }
-.intro { max-width: 560px; margin-bottom: 16px; }
+.intro { max-width: 560px; margin-bottom: 20px; }
+
+/* ===== Hero 行動按鈕 ===== */
+.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-weight: 700;
+  border: 2px solid var(--primary);
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease, color .25s ease;
+}
+.btn:hover { transform: translateY(-3px); box-shadow: var(--shadow); text-decoration: none; }
+/* 白字對比：#4f46e5 為 6.3:1，#6366f1 只有 4.47:1 未達 AA */
+.btn-primary { background: #4f46e5; color: #fff; }
+.btn-primary:hover { background: #4338ca; border-color: #4338ca; }
+.btn-secondary { background: transparent; color: var(--text); border-color: var(--accent); }
+.btn-secondary:hover { background: var(--accent); color: var(--bg); }
 .contact-list { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+/* 點擊區域至少 24px 高（WCAG 2.2 目標尺寸） */
+.contact-list a { display: inline-block; padding: 4px 0; min-height: 32px; }
 
 /* ===== Timeline ===== */
 .timeline {
@@ -141,7 +163,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .sample {
   margin-left: 8px;
   font-style: normal;
-  font-size: .72rem;
+  font-size: .75rem; /* 12px，不低於可讀下限 */
   padding: 1px 8px;
   border-radius: 999px;
   background: rgba(250, 204, 21, .15);
@@ -218,6 +240,8 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   .hero { flex-direction: column; text-align: center; padding-top: 150px; gap: 24px; }
   .hero h1 { font-size: 2.2rem; }
   .contact-list { justify-content: center; flex-direction: column; align-items: center; }
+  .cta { justify-content: center; }
+  .btn { flex: 1 1 140px; }
   .section h2 { font-size: 1.5rem; }
 }
 
