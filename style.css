@@ -28,6 +28,24 @@ body {
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
+/* 鍵盤焦點：所有可互動元素都有清楚的外框 */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* Skip link：平常藏起來，鍵盤聚焦時才出現 */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -64px;
+  z-index: 20;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 700;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 12px; text-decoration: none; }
+
 /* ===== Header ===== */
 .site-header {
   position: fixed;
@@ -166,13 +184,14 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .skill-head { display: flex; justify-content: space-between; margin-bottom: 6px; font-weight: 600; }
 .bar { height: 12px; border-radius: 999px; background: var(--surface); overflow: hidden; }
 .bar-fill {
-  width: 0;
+  width: var(--level); /* 沒有 JS 時直接顯示完整進度 */
   height: 100%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--primary), var(--accent));
   transition: width 1.2s ease .2s, filter .3s;
 }
-.skill.visible .bar-fill { width: var(--level); }
+.js .bar-fill { width: 0; } /* 有 JS 時才從 0 展開 */
+.js .skill.visible .bar-fill { width: var(--level); }
 .skill:hover .bar-fill { filter: brightness(1.25); }
 .note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
 
@@ -186,8 +205,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 }
 
 /* ===== Reveal animation ===== */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
-.reveal.visible { opacity: 1; transform: none; }
+/* 只有 JS 可用時才先隱藏，沒有 JS 的情況內容仍可閱讀 */
+.js .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
 
 /* ===== Responsive (< 600px) ===== */
 @media (max-width: 600px) {
@@ -204,5 +224,6 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   * { transition: none !important; animation: none !important; }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .bar-fill { width: var(--level); }
 }
