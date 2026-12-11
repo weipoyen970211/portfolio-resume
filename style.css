@@ -22,6 +22,7 @@
   --violet: #6d28d9;
   --amber: #9a4a07;
   --rose: #be123c;
+  --tint: #dcf2ee; /* 首頁淡色區底色 */
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -41,6 +42,7 @@
     --violet: #a78bfa;
     --amber: #fbbf24;
     --rose: #fb7185;
+    --tint: #0f2b2d;
   }
 }
 
@@ -126,7 +128,11 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   display: flex;
   align-items: center;
   gap: 48px;
-  padding: 144px 0 16px;
+  padding: 144px 0 56px;
+  background: var(--tint);
+  /* 讓平塗底色往左右延伸到整個視窗寬，又不會產生橫向捲軸 */
+  box-shadow: 0 0 0 100vmax var(--tint);
+  clip-path: inset(0 -100vmax);
 }
 .mark {
   width: 96px;
@@ -154,7 +160,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .btn:hover { text-decoration: none; }
 .btn-primary { background: var(--strong); color: var(--on-strong); border-color: var(--strong); }
 .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.btn-secondary { background: var(--raised); color: var(--text); }
+.btn-secondary { background: var(--card); color: var(--text); }
 .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
 .contact-list { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 24px; }
 /* 點擊區域至少 24px 高（WCAG 2.2 目標尺寸） */
