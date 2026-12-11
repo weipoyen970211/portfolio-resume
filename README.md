@@ -11,7 +11,7 @@
 index.html        單頁式個人簡歷（About / Skills / Experience / Projects / Contact）
 style.css         樣式（含響應式、hover 與捲動動畫）
 script.js         平滑捲動、導覽列高亮、捲動淡入
-assets/avatar.svg 示意頭像
+assets/mark.svg 品牌標誌（favicon 與首頁標誌）
 ```
 
 ## 功能重點

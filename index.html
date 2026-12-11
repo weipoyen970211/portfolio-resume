@@ -5,6 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="韋柏言的個人簡歷網站：技能、經歷與作品集">
   <title>韋柏言｜個人簡歷</title>
+  <meta name="theme-color" content="#f5f7fa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b0d14" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="韋柏言｜個人簡歷">
+  <meta property="og:description" content="韋柏言的個人簡歷網站：技能、經歷與作品集">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="style.css">
 </head>
@@ -13,20 +22,19 @@
   <header class="site-header">
     <a class="brand" href="#main">韋柏言</a>
     <nav class="nav" aria-label="主選單">
-      <a href="#about">About</a>
-      <a href="#skills">Skills</a>
-      <a href="#experience">Experience</a>
-      <a href="#projects">Projects</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">關於</a>
+      <a href="#skills">技能</a>
+      <a href="#experience">經歷</a>
+      <a href="#projects">作品</a>
+      <a href="#contact">聯絡</a>
     </nav>
   </header>
 
   <main id="main">
     <!-- 個人資訊區塊 -->
     <section id="about" class="hero">
-      <img class="avatar" src="assets/avatar.svg" alt="韋柏言的示意頭像" width="160" height="160">
+      <img class="mark" src="assets/mark.svg" alt="" width="96" height="96">
       <div class="hero-text">
-        <p class="eyebrow">Hello, I'm</p>
         <h1>韋柏言</h1>
         <p class="tagline">輔仁大學 醫學資訊與創新應用學士學位學程 一年級</p>
         <p class="intro">
@@ -48,7 +56,7 @@
 
     <!-- 技能展示區 -->
     <section id="skills" class="section">
-      <h2>Skills</h2>
+      <h2>技能</h2>
       <ul class="skill-bars">
         <li class="skill reveal">
           <div class="skill-head"><span>Python（ITS 900 / 1000 分）</span><span>90%</span></div>
@@ -88,7 +96,7 @@
 
     <!-- 工作／經歷時間軸 -->
     <section id="experience" class="section">
-      <h2>Experience</h2>
+      <h2>經歷</h2>
       <ol class="timeline">
         <li class="timeline-item reveal">
           <span class="time">2026.09 – 現在　大學</span>
@@ -135,42 +143,36 @@
 
     <!-- 專案作品集 -->
     <section id="projects" class="section">
-      <h2>Projects</h2>
+      <h2>作品</h2>
       <div class="cards">
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">🧮</div>
           <h3>科學計算機網頁</h3>
           <p>以 HTML / CSS / JavaScript 製作的計算機，支援記憶功能（M+ / M-）、百分比與科學運算下拉選單。</p>
           <p class="role"><strong>角色分工：</strong>獨立完成設計、程式與 Git 版本管理</p>
           <p class="links">
-            <a href="https://weipoyen970211.github.io/calculator-source-1/" target="_blank" rel="noopener">線上展示</a> ·
+            <a href="https://weipoyen970211.github.io/calculator-source-1/" target="_blank" rel="noopener">線上展示</a>
             <a href="https://github.com/weipoyen970211/calculator-source-1" target="_blank" rel="noopener">原始碼</a>
           </p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">🚗</div>
           <h3>租車公司車趟管理系統</h3>
           <p>家中租車公司舊系統功能不足、加功能報價高，於是用 Gemini 協助，把含 43 個檔案的舊程式改用 Python 重寫，涵蓋訂單管理（派車）、報表請款與公司管理，把原本 2 分鐘才能完成的作業縮短到 30 秒內。</p>
           <p class="role"><strong>角色分工：</strong>需求分析、提示詞設計、測試與修正（與 AI 協作開發）</p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">📝</div>
           <h3>英文單字測驗系統</h3>
           <p>老師只要上傳單字範圍，系統就隱藏單字、提示首字母與字數，每題 10 秒自動跳題，結束後顯示答案，省下老師逐章製作投影片的時間。</p>
           <p class="role"><strong>角色分工：</strong>獨立構想與製作（與 AI 協作開發）</p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">🔬</div>
           <h3>高中探究與實作</h3>
           <p>三個課堂探究題：銀鏡反應與奈米銀殺菌、市售暖暖包與自製暖暖包的差異、抗震模型。</p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">🥽</div>
           <h3>醫療科技自主學習</h3>
           <p>暑假自主修習 VR 醫療儀器、VR 教材（吞嚥解剖）、穿戴式 AR 與醫療人文課程，整理成影片重點筆記，是我從資訊走向醫療資訊的起點。</p>
         </article>
         <article class="card reveal">
-          <div class="card-thumb" aria-hidden="true">🌐</div>
           <h3>本個人簡歷網站</h3>
           <p>HTML / CSS / JavaScript 單頁網站，作為 Git / GitHub 實作驗收：feature branch、Pull Request、git revert 與 A/B 版本實驗，並以 GitHub Pages 上線。</p>
           <p class="role"><strong>角色分工：</strong>獨立完成設計、程式與版本管理</p>
@@ -183,13 +185,13 @@
 
     <!-- 聯絡方式 -->
     <section id="contact" class="section">
-      <h2>Contact</h2>
-      <p>歡迎來信交流：<a href="mailto:qq0916130136@gmail.com">qq0916130136@gmail.com</a></p>
+      <h2>聯絡</h2>
+      <p>歡迎來信交流：<a href="mailto:qq0916130136@gmail.com">qq0916130136@gmail.com</a>，也可以到 <a href="https://github.com/weipoyen970211" target="_blank" rel="noopener">GitHub</a> 看我的程式。</p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>© 2026 韋柏言 · 計算機概論專案實作</p>
+    <p>© 2026 韋柏言｜計算機概論專案實作</p>
   </footer>
 
   <script src="script.js"></script>
