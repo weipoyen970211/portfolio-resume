@@ -134,12 +134,15 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   box-shadow: 0 0 0 100vmax var(--tint);
   clip-path: inset(0 -100vmax);
 }
-.mark {
-  width: 96px;
-  height: 96px;
-  border-radius: 20px;
+.photo {
+  width: 144px;
+  height: 144px;
+  border-radius: 50%;
+  object-fit: cover;
   flex-shrink: 0;
+  background: var(--raised);
 }
+@media (max-width: 600px) { .photo { width: 112px; height: 112px; } }
 .hero h1 { font-size: clamp(2.25rem, 5vw, 3.25rem); font-weight: 700; margin-bottom: 4px; }
 .tagline { color: var(--text-2); margin-bottom: 16px; }
 .intro { max-width: 36em; margin-bottom: 24px; }
