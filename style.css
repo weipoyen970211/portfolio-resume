@@ -16,6 +16,12 @@
   --radius: 16px;
   --radius-sm: 10px;
   --ease: cubic-bezier(.2, .7, .2, 1);
+  /* 類別色：淺色模式用較深的色階，文字與進度條都維持對比 */
+  --teal: #0f766e;
+  --blue: #1d4ed8;
+  --violet: #6d28d9;
+  --amber: #9a4a07;
+  --rose: #be123c;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -30,8 +36,20 @@
     --on-accent: #0b0d14;
     --strong: #eef0f5;
     --on-strong: #0b0d14;
+    --teal: #2dd4bf;
+    --blue: #60a5fa;
+    --violet: #a78bfa;
+    --amber: #fbbf24;
+    --rose: #fb7185;
   }
 }
+
+/* 用 data-hue 指定類別色，沒指定時退回主強調色 */
+[data-hue="teal"] { --h: var(--teal); }
+[data-hue="blue"] { --h: var(--blue); }
+[data-hue="violet"] { --h: var(--violet); }
+[data-hue="amber"] { --h: var(--amber); }
+[data-hue="rose"] { --h: var(--rose); }
 
 /* ===== Base ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -167,12 +185,12 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--h, var(--accent));
   border: 3px solid var(--bg);
   box-sizing: content-box;
 }
 .timeline-item:hover { background: var(--raised); }
-.timeline-item .time { color: var(--accent); font-size: .9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.timeline-item .time { color: var(--h, var(--accent)); font-size: .9rem; font-weight: 500; font-variant-numeric: tabular-nums; }
 .timeline-item h3 { margin: 4px 0 8px; font-size: 1.125rem; font-weight: 700; }
 .timeline-item p { color: var(--text-2); }
 .timeline-item ul { list-style: none; display: grid; gap: 8px; }
@@ -193,14 +211,15 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   display: flex;
   flex-direction: column;
   gap: 12px;
+  border-top: 4px solid var(--h, var(--accent));
   transition: border-color .15s var(--ease), background-color .15s var(--ease);
 }
-.card:hover { border-color: var(--accent); background: var(--raised); }
+.card:hover { border-color: var(--h, var(--accent)); background: var(--raised); }
 .card h3 { font-size: 1.125rem; font-weight: 700; }
 .card p { color: var(--text-2); font-size: .95rem; }
 .card .role { color: var(--text); }
 .card .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
-.card .links a { display: inline-block; padding: 4px 0; min-height: 32px; }
+.card .links a { color: var(--h, var(--accent)); display: inline-block; padding: 4px 0; min-height: 32px; }
 
 @media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
@@ -212,7 +231,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .bar-fill {
   width: var(--level); /* 沒有 JS 時直接顯示完整進度 */
   height: 100%;
-  background: var(--accent);
+  background: var(--h, var(--accent));
   transform-origin: left;
   transition: transform .8s var(--ease) .1s; /* 用 transform 而不是 width，避免重排 */
 }
@@ -226,7 +245,11 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
   background: var(--card);
   border: 1px solid var(--line);
   font-size: .9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
+.badges li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--h, var(--accent)); flex-shrink: 0; }
 .note { color: var(--muted); font-size: .875rem; margin-top: 16px; }
 
 /* ===== Footer ===== */
