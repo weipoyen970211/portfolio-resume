@@ -160,15 +160,9 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .timeline-item .time { color: var(--accent); font-size: .9rem; font-weight: 600; }
 .timeline-item h3 { margin: 4px 0 6px; font-size: 1.1rem; }
 .timeline-item p { color: var(--muted); }
-.sample {
-  margin-left: 8px;
-  font-style: normal;
-  font-size: .75rem; /* 12px，不低於可讀下限 */
-  padding: 1px 8px;
-  border-radius: 999px;
-  background: rgba(250, 204, 21, .15);
-  color: #facc15;
-}
+.timeline-item ul { list-style: none; display: grid; gap: 6px; margin-top: 4px; }
+.timeline-item li { color: var(--muted); padding-left: 16px; position: relative; }
+.timeline-item li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); }
 
 /* ===== Project cards ===== */
 .cards {
@@ -215,6 +209,15 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .js .bar-fill { width: 0; } /* 有 JS 時才從 0 展開 */
 .js .skill.visible .bar-fill { width: var(--level); }
 .skill:hover .bar-fill { filter: brightness(1.25); }
+.subhead { margin: 32px 0 12px; font-size: 1.1rem; }
+.badges { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; }
+.badges li {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--primary);
+  font-size: .9rem;
+}
 .note { color: var(--muted); font-size: .85rem; margin-top: 14px; }
 
 /* ===== Footer ===== */
