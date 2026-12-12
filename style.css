@@ -355,8 +355,7 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .certs.pinned .certs-dots { display: flex; justify-content: center; gap: 8px; list-style: none; padding-top: 12px; }
 .certs-dots li { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .4s var(--ease), background-color .4s var(--ease); }
 .certs-dots li.on { width: 28px; background: var(--h, var(--accent)); }
-.certs .note { margin-top: 16px; }
-.certs.pinned .note { margin-top: 0; }
+.certs .note { margin-top: 24px; }
 
 @media (max-width: 700px) {
   .cert { grid-template-columns: 1fr; padding: 20px; }
