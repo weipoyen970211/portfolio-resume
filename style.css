@@ -62,6 +62,7 @@ html {
 }
 
 body {
+  overflow-x: clip; /* 作品卡片列用 vw 延伸到視窗邊緣，避免出現橫向捲軸 */
   font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
   font-size: 1rem;
   line-height: 1.7;
@@ -206,32 +207,71 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .timeline-item li { color: var(--text-2); padding-left: 16px; position: relative; }
 .timeline-item li::before { content: ""; position: absolute; left: 0; top: .8em; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
 
-/* ===== Project cards ===== */
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
+/* ===== 作品：橫向卡片列（大圖在上、文字在下、右側露出下一張） ===== */
+.rail {
+  /* 右側一路延伸到視窗邊緣，下一張卡片自然露出來；左側仍對齊內容欄 */
+  margin-right: calc(var(--bleed) * -1);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  border-radius: 4px;
 }
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px;
+.rail::-webkit-scrollbar { display: none; }
+.rail {
+  --work-w: min(420px, 78vw);
+  /* 內容欄（main）右緣到視窗右緣的距離 */
+  --bleed: calc(50vw - min(1000px, 100vw) / 2 + 24px);
+}
+.rail-track { display: flex; gap: 20px; list-style: none; padding-right: var(--bleed); width: max-content; min-width: 100%; }
+.work {
+  flex: 0 0 var(--work-w);
+  scroll-snap-align: start;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  border-top: 4px solid var(--h, var(--accent));
-  transition: border-color .15s var(--ease), background-color .15s var(--ease);
+  gap: 8px;
 }
-.card:hover { border-color: var(--h, var(--accent)); background: var(--raised); }
-.card h3 { font-size: 1.125rem; font-weight: 700; }
-.card p { color: var(--text-2); font-size: .95rem; }
-.card .role { color: var(--text); }
-.card .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
-.card .links a { color: var(--h, var(--accent)); display: inline-block; padding: 4px 0; min-height: 32px; }
-
-@media (max-width: 900px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+.shot {
+  margin: 0 0 8px;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--raised);
+  border: 1px solid var(--line);
+}
+.shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.shot--type {
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: color-mix(in srgb, var(--h, var(--accent)) 14%, var(--card));
+  color: var(--h, var(--accent));
+  font-size: clamp(3.5rem, 9vw, 5rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+.work h3 { font-size: 1.125rem; font-weight: 700; }
+.work p { color: var(--text-2); font-size: .95rem; }
+.work .role { color: var(--text); }
+.work .fine { color: var(--muted); font-size: .8125rem; }
+.work .links { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; }
+.work .links a { color: var(--h, var(--accent)); display: inline-block; padding: 4px 0; min-height: 32px; }
+.rail-nav { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+.rail-nav[hidden] { display: none; }
+.rail-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transition: background-color .15s var(--ease), opacity .15s var(--ease);
+}
+.rail-btn:hover:not(:disabled) { background: var(--raised); }
+.rail-btn:disabled { opacity: .35; cursor: default; }
 
 /* ===== Skills (A: progress bars) ===== */
 .skill-bars { list-style: none; display: grid; gap: 20px; max-width: 720px; }
