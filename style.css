@@ -285,7 +285,8 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .certs-dots { display: none; }
 
 /* 啟用動畫：舞台釘在畫面上，隨捲動讓證書依序升起、放正、退場 */
-.certs.pinned { padding-top: 0; scroll-margin-top: calc(var(--hdr) * -1); }
+/* 舞台要撐滿整個畫面，所以不用 padding；改用 margin 保留跟上一區之間原本的 80px 間距 */
+.certs.pinned { padding-top: 0; margin-top: 80px; scroll-margin-top: calc(var(--hdr) * -1); }
 .certs.pinned .certs-track { height: calc((var(--count) + 1) * 100vh); height: calc((var(--count) + 1) * 100svh); }
 .certs.pinned .certs-stage {
   --stage-bg: color-mix(in srgb, var(--h, var(--accent)) 11%, var(--bg));
