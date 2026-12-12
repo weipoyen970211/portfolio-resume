@@ -120,3 +120,34 @@ if (certs) {
   tall.addEventListener('change', setMode);
   setMode();
 }
+
+// 作品卡片列：左右箭頭一次捲一張，捲到頭時停用對應箭頭
+// 沒有 JS 時箭頭保持隱藏，卡片列仍可用觸控或鍵盤左右捲動
+const rail = document.querySelector('.rail');
+const railNav = document.querySelector('.rail-nav');
+if (rail && railNav) {
+  const prev = railNav.querySelector('[data-dir="-1"]');
+  const next = railNav.querySelector('[data-dir="1"]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function updateRail() {
+    const max = rail.scrollWidth - rail.clientWidth;
+    prev.disabled = rail.scrollLeft <= 2;
+    next.disabled = rail.scrollLeft >= max - 2;
+    railNav.hidden = max <= 2; // 全部卡片都放得下時不需要箭頭
+  }
+
+  railNav.addEventListener('click', (e) => {
+    const btn = e.target.closest('.rail-btn');
+    if (!btn) return;
+    const card = rail.querySelector('.work');
+    const gap = parseFloat(getComputedStyle(rail.firstElementChild).columnGap) || 0;
+    rail.scrollBy({
+      left: Number(btn.dataset.dir) * (card.offsetWidth + gap),
+      behavior: motion.matches ? 'auto' : 'smooth',
+    });
+  });
+  rail.addEventListener('scroll', updateRail, { passive: true });
+  window.addEventListener('resize', updateRail);
+  updateRail();
+}

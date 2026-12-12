@@ -188,44 +188,57 @@
     </section>
 
     <!-- 專案作品集 -->
-    <section id="projects" class="section">
-      <h2>作品</h2>
-      <div class="cards">
-        <article class="card reveal" data-hue="blue">
-          <h3>科學計算機網頁</h3>
-          <p>以 HTML / CSS / JavaScript 製作的計算機，支援記憶功能（M+ / M-）、百分比與科學運算下拉選單。</p>
-          <p class="role"><strong>角色分工：</strong>參考課堂講義的程式碼製作，並用 Git / GitHub 管理版本</p>
-          <p class="links">
-            <a href="https://weipoyen970211.github.io/calculator-source-1/" target="_blank" rel="noopener">線上展示</a>
-            <a href="https://github.com/weipoyen970211/calculator-source-1" target="_blank" rel="noopener">原始碼</a>
-          </p>
-        </article>
-        <article class="card reveal" data-hue="teal">
-          <h3>租車公司車趟管理系統</h3>
-          <p>家中租車公司舊系統功能不足、加功能報價高，於是用 Gemini 協助，把含 43 個檔案的舊程式改用 Python 重寫，涵蓋訂單管理（派車）、報表請款與公司管理，把原本 2 分鐘才能完成的作業縮短到 30 秒內。</p>
-          <p class="role"><strong>角色分工：</strong>需求分析、提示詞設計、測試與修正（與 AI 協作開發）</p>
-        </article>
-        <article class="card reveal" data-hue="teal">
-          <h3>英文單字測驗系統</h3>
-          <p>老師只要上傳單字範圍，系統就隱藏單字、提示首字母與字數，每題 10 秒自動跳題，結束後顯示答案，省下老師逐章製作投影片的時間。</p>
-          <p class="role"><strong>角色分工：</strong>自行構想需求，與 AI 協作開發</p>
-        </article>
-        <article class="card reveal" data-hue="amber">
-          <h3>高中探究與實作</h3>
-          <p>三個課堂探究題：銀鏡反應與奈米銀殺菌、市售暖暖包與自製暖暖包的差異、抗震模型。</p>
-        </article>
-        <article class="card reveal" data-hue="amber">
-          <h3>醫療科技自主學習</h3>
-          <p>暑假自主修習 VR 醫療儀器、VR 教材（吞嚥解剖）、穿戴式 AR 與醫療人文課程，整理成影片重點筆記，是我從資訊走向醫療資訊的起點。</p>
-        </article>
-        <article class="card reveal" data-hue="blue">
-          <h3>本個人簡歷網站</h3>
-          <p>HTML / CSS / JavaScript 單頁網站，作為 Git / GitHub 實作驗收：feature branch、Pull Request、git revert 與 A/B 版本實驗，並以 GitHub Pages 上線。</p>
-          <p class="role"><strong>角色分工：</strong>與 AI（Claude）共同創作，並以 Git / GitHub 管理版本與上線</p>
-          <p class="links">
-            <a href="https://github.com/weipoyen970211/portfolio-resume" target="_blank" rel="noopener">原始碼</a>
-          </p>
-        </article>
+    <section id="projects" class="section projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">作品</h2>
+      <div class="rail reveal" role="region" aria-label="作品，可左右捲動" tabindex="0">
+        <ul class="rail-track">
+          <li class="work" data-hue="blue">
+            <figure class="shot"><img src="assets/proj-calc.jpg" width="900" height="675" decoding="async" alt="科學計算機網頁的畫面：顯示器、M+ M- MR MC 記憶鍵、科學運算下拉選單與數字鍵盤。"></figure>
+            <h3>科學計算機網頁</h3>
+            <p>以 HTML / CSS / JavaScript 製作的計算機，支援記憶功能（M+ / M-）、百分比與科學運算下拉選單。</p>
+            <p class="role"><strong>角色分工：</strong>參考課堂講義的程式碼製作，並用 Git / GitHub 管理版本</p>
+            <p class="links">
+              <a href="https://weipoyen970211.github.io/calculator-source-1/" target="_blank" rel="noopener">線上展示</a>
+              <a href="https://github.com/weipoyen970211/calculator-source-1" target="_blank" rel="noopener">原始碼</a>
+            </p>
+          </li>
+          <li class="work" data-hue="teal">
+            <figure class="shot"><img src="assets/proj-trip.jpg" width="900" height="675" decoding="async" alt="租車公司車趟管理系統的畫面：搜尋欄位與訂單表格，客戶名稱、電話與地址已模糊處理。"></figure>
+            <h3>租車公司車趟管理系統</h3>
+            <p>家中租車公司舊系統功能不足、加功能報價高，於是用 Gemini 協助，把含 43 個檔案的舊程式改用 Python 重寫，涵蓋訂單管理（派車）、報表請款與公司管理，把原本 2 分鐘才能完成的作業縮短到 30 秒內。</p>
+            <p class="role"><strong>角色分工：</strong>需求分析、提示詞設計、測試與修正（與 AI 協作開發）</p>
+            <p class="fine">圖中客戶資料已模糊處理。</p>
+          </li>
+          <li class="work" data-hue="teal">
+            <figure class="shot"><img src="assets/proj-vocab.jpg" width="900" height="675" decoding="async" alt="英文單字測驗系統的畫面：第 1 題，顯示中文「滿足」，以及隱藏字母、只提示首字母與字數的英文單字。"></figure>
+            <h3>英文單字測驗系統</h3>
+            <p>老師只要上傳單字範圍，系統就隱藏單字、提示首字母與字數，每題 10 秒自動跳題，結束後顯示答案，省下老師逐章製作投影片的時間。</p>
+            <p class="role"><strong>角色分工：</strong>自行構想需求，與 AI 協作開發</p>
+          </li>
+          <li class="work" data-hue="amber">
+            <figure class="shot"><img src="assets/proj-inquiry.jpg" width="900" height="675" decoding="async" alt="奈米銀抗菌實驗的培養皿，培養基分成四區，標示控制組與不同樣品。"></figure>
+            <h3>高中探究與實作</h3>
+            <p>三個課堂探究題：銀鏡反應與奈米銀殺菌、市售暖暖包與自製暖暖包的差異、抗震模型。圖為奈米銀抗菌實驗的培養皿。</p>
+          </li>
+          <li class="work" data-hue="amber">
+            <div class="shot shot--type" aria-hidden="true"><span>VR<br>AR</span></div>
+            <h3>醫療科技自主學習</h3>
+            <p>暑假自主修習 VR 醫療儀器、VR 教材（吞嚥解剖）、穿戴式 AR 與醫療人文課程，整理成影片重點筆記，是我從資訊走向醫療資訊的起點。</p>
+          </li>
+          <li class="work" data-hue="blue">
+            <figure class="shot"><img src="assets/proj-site.jpg" width="900" height="675" decoding="async" alt="本個人簡歷網站首頁的畫面：姓名、大頭照與技能進度條。"></figure>
+            <h3>本個人簡歷網站</h3>
+            <p>HTML / CSS / JavaScript 單頁網站，作為 Git / GitHub 實作驗收：feature branch、Pull Request、git revert 與 A/B 版本實驗，並以 GitHub Pages 上線。</p>
+            <p class="role"><strong>角色分工：</strong>與 AI（Claude）共同創作，並以 Git / GitHub 管理版本與上線</p>
+            <p class="links">
+              <a href="https://github.com/weipoyen970211/portfolio-resume" target="_blank" rel="noopener">原始碼</a>
+            </p>
+          </li>
+        </ul>
+      </div>
+      <div class="rail-nav" hidden>
+        <button type="button" class="rail-btn" data-dir="-1" aria-label="上一個作品"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="rail-btn" data-dir="1" aria-label="下一個作品"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </section>
 
