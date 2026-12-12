@@ -59,3 +59,64 @@ const revealObserver = new IntersectionObserver(
   { threshold: 0.12 }
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+// 證照展示：舞台釘在畫面上，依捲動進度驅動每張證書的登場與退場
+// 沒有 JS、偏好減少動態、或視窗太矮時不啟用，版面退回並排卡片
+const certs = document.querySelector('#certs');
+if (certs) {
+  const track = certs.querySelector('.certs-track');
+  const stage = certs.querySelector('.certs-stage');
+  const items = [...certs.querySelectorAll('.cert')];
+  const dots = [...certs.querySelectorAll('.certs-dots li')];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const tall = window.matchMedia('(min-height: 560px)');
+  const clamp = (x) => Math.min(1, Math.max(0, x));
+  const smooth = (x) => x * x * (3 - 2 * x);
+  let pinned = false;
+  let certTicking = false;
+
+  function renderCerts() {
+    certTicking = false;
+    if (!pinned) return;
+    const total = track.offsetHeight - stage.offsetHeight;
+    const g = clamp(-track.getBoundingClientRect().top / total) * items.length;
+    items.forEach((el, i) => {
+      const t = g - i;
+      // 第一張一開始就完整顯示；最後一張不退場
+      // 前一張先退場（t 0.5→0.8），下一張稍後才進場（t -0.3→0），中間只留很短的重疊
+      const enter = i === 0 ? 1 : smooth(clamp((t + 0.3) / 0.3));
+      const exit = i === items.length - 1 ? 0 : smooth(clamp((t - 0.5) / 0.3));
+      el.style.setProperty('--e', enter.toFixed(3));
+      el.style.setProperty('--x', exit.toFixed(3));
+    });
+    const active = Math.min(items.length - 1, Math.max(0, Math.floor(g + 0.25)));
+    stage.dataset.hue = items[active].dataset.hue;
+    dots.forEach((d, i) => d.classList.toggle('on', i === active));
+  }
+
+  function requestCerts() {
+    if (!certTicking) {
+      certTicking = true;
+      requestAnimationFrame(renderCerts);
+    }
+  }
+
+  function setMode() {
+    pinned = !reduce.matches && tall.matches;
+    certs.classList.toggle('pinned', pinned);
+    certs.style.setProperty('--count', items.length);
+    if (!pinned) {
+      items.forEach((el) => {
+        el.style.removeProperty('--e');
+        el.style.removeProperty('--x');
+      });
+    }
+    renderCerts();
+  }
+
+  window.addEventListener('scroll', requestCerts, { passive: true });
+  window.addEventListener('resize', requestCerts);
+  reduce.addEventListener('change', setMode);
+  tall.addEventListener('change', setMode);
+  setMode();
+}

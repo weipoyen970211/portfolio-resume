@@ -261,6 +261,114 @@ main { max-width: 1000px; margin: 0 auto; padding: 0 24px; }
 .badges li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--h, var(--accent)); flex-shrink: 0; }
 .note { color: var(--muted); font-size: .875rem; margin-top: 16px; }
 
+/* ===== 證照展示 ===== */
+/* 預設（沒有 JS、或偏好減少動態）：並排卡片，內容一律可讀 */
+.certs { --hdr: 72px; }
+.certs-list { display: grid; gap: 24px; }
+.cert {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--h, var(--accent));
+  border-radius: var(--radius);
+  padding: 24px;
+}
+.cert figure { margin: 0; }
+.cert img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.cert h3 { font-size: 1.25rem; margin-bottom: 4px; }
+.cert-key { font-size: 2.5rem; font-weight: 700; line-height: 1.15; color: var(--h, var(--accent)); margin-bottom: 8px; }
+.cert-key span { font-size: 1rem; font-weight: 500; color: var(--text-2); }
+.cert-text p:last-child { color: var(--text-2); max-width: 34em; }
+.certs-dots { display: none; }
+
+/* 啟用動畫：舞台釘在畫面上，隨捲動讓證書依序升起、放正、退場 */
+.certs.pinned { padding-top: 0; scroll-margin-top: calc(var(--hdr) * -1); }
+.certs.pinned .certs-track { height: calc((var(--count) + 1) * 100vh); height: calc((var(--count) + 1) * 100svh); }
+.certs.pinned .certs-stage {
+  --stage-bg: color-mix(in srgb, var(--h, var(--accent)) 11%, var(--bg));
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  padding: calc(var(--hdr) + 12px) 0 24px;
+  background-color: var(--raised);
+  background-color: var(--stage-bg);
+  /* 底色橫向延伸到整個視窗寬，跟首頁淡色區同一招，不會產生橫向捲軸 */
+  box-shadow: 0 0 0 100vmax var(--raised);
+  box-shadow: 0 0 0 100vmax var(--stage-bg);
+  clip-path: inset(0 -100vmax);
+  transition: background-color .6s var(--ease), box-shadow .6s var(--ease);
+}
+.certs.pinned h2 { margin-bottom: 8px; }
+.certs.pinned .certs-list { position: relative; display: block; perspective: 1400px; }
+.certs.pinned .cert {
+  position: absolute;
+  inset: 0;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  pointer-events: none;
+  opacity: calc(var(--e, 1) * (1 - var(--x, 0)));
+}
+.certs.pinned .cert figure {
+  grid-column: 2;
+  grid-row: 1;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-origin: 50% 100%;
+  transform:
+    translateY(calc((1 - var(--e, 1)) * 16vh - var(--x, 0) * 9vh))
+    rotateX(calc((1 - var(--e, 1)) * 14deg))
+    scale(calc(.84 + .16 * var(--e, 1) + .04 * var(--x, 0)));
+  will-change: transform, opacity;
+}
+.certs.pinned .cert img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 28px 64px rgba(0, 0, 0, .22);
+}
+.certs.pinned .cert-text {
+  grid-column: 1;
+  grid-row: 1;
+  transform: translateY(calc((1 - var(--e, 1)) * 5vh - var(--x, 0) * 4vh));
+}
+.certs.pinned .cert h3 { font-size: 1.5rem; }
+.certs.pinned .cert-key { font-size: clamp(3rem, 8vw, 5.5rem); margin-bottom: 12px; }
+.certs.pinned .cert-key span { font-size: clamp(1rem, 2vw, 1.25rem); }
+.certs.pinned .cert-text p:last-child { font-size: 1.0625rem; }
+.certs.pinned .certs-dots { display: flex; justify-content: center; gap: 8px; list-style: none; padding-top: 12px; }
+.certs-dots li { width: 8px; height: 8px; border-radius: 4px; background: var(--line); transition: width .4s var(--ease), background-color .4s var(--ease); }
+.certs-dots li.on { width: 28px; background: var(--h, var(--accent)); }
+.certs .note { margin-top: 16px; }
+.certs.pinned .note { margin-top: 0; }
+
+@media (max-width: 700px) {
+  .cert { grid-template-columns: 1fr; padding: 20px; }
+  .cert figure { max-width: 240px; }
+  .certs.pinned { --hdr: 104px; }
+  .certs.pinned .cert { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; align-items: stretch; }
+  .certs.pinned .cert figure { grid-column: 1; grid-row: 1; max-width: none; }
+  .certs.pinned .cert-text { grid-column: 1; grid-row: 2; }
+  .certs.pinned .cert-key { font-size: 2.75rem; margin-bottom: 4px; }
+  .certs.pinned .cert-text p:last-child { font-size: .9375rem; line-height: 1.55; }
+}
+
 /* ===== Footer ===== */
 .site-footer {
   text-align: center;
